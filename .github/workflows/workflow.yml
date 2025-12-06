@@ -23,3 +23,29 @@ jobs:
 
       - name: Run tests
         run: pytest
+
+---
+apiVersion: tekton.dev/v1beta1
+kind: Task
+metadata:
+  name: cleanup
+spec:
+  steps:
+    - name: cleanup-workspace
+      image: alpine
+      script: |
+        echo "Cleaning workspace..."
+        rm -rf /workspace/*
+
+---
+apiVersion: tekton.dev/v1beta1
+kind: Task
+metadata:
+  name: nose-test
+spec:
+  steps:
+    - name: run-nose-tests
+      image: python:3.10
+      script: |
+        pip install nose
+        nosetests
